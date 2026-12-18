@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Trắc Nghiệm Tư Tưởng Hồ Chí Minh (160 Câu)</title>
+  <meta name="description" content="Ứng dụng web ôn tập và thi thử trắc nghiệm môn Tư tưởng Hồ Chí Minh — 160 câu hỏi từ Đề thi thử số 1 & số 2 năm 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="btn-home" aria-label="Về trang chủ">
+        <span class="brand-badge" aria-hidden="true">★</span>
+        <span class="brand-text">
+          <strong>Ôn Thi TTHCM</strong>
+          <small>Ngân hàng 160 câu • 2026</small>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-back-home">
+          ← Trang chủ
+        </button>
+        <button type="button" class="btn-icon" id="btn-theme" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-pill">Môn Tư tưởng Hồ Chí Minh</span>
+          <h1>Hệ thống ôn tập &amp; thi thử trắc nghiệm</h1>
+          <p>Tổng hợp đầy đủ 160 câu hỏi chuẩn từ Đề thi thử số 1 và Đề thi thử số 2 (mới update 2026), hỗ trợ ôn tập tức thì, thi thử bấm giờ và tra cứu nhanh.</p>
+        </div>
+        <div class="stats-grid" id="home-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-correct">0</span>
+            <span class="stat-label">Đã làm đúng</span>
+          </div>
+          <div class="stat-box stat-wrong">
+            <span class="stat-value" id="stat-wrong">0</span>
+            <span class="stat-label">Cần ôn lại</span>
+          </div>
+          <div class="stat-box stat-star">
+            <span class="stat-value" id="stat-starred">0</span>
+            <span class="stat-label">Đánh dấu ★</span>
+          </div>
+          <div class="stat-box stat-acc">
+            <span class="stat-value" id="stat-accuracy">0%</span>
+            <span class="stat-label">Tỉ lệ đúng</span>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span class="progress-hint" id="progress-hint">Tiến độ được lưu tự động trên trình duyệt của bạn.</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress">Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <div class="setup-layout">
+        <!-- Step 1: Select Source -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Chọn nguồn câu hỏi</h2>
+              <p>Chọn bộ đề hoặc danh sách cần ôn luyện</p>
+            </div>
+          </div>
+
+          <div class="source-list" id="source-list">
+            <label class="source-card active" data-source="de1">
+              <input type="radio" name="source" value="de1" checked />
+              <div class="source-info">
+                <strong>Đề thi thử số 1 năm 2026</strong>
+                <span>Tổng hợp 80 câu hỏi trắc nghiệm</span>
+              </div>
+              <span class="badge">80 câu</span>
+            </label>
+
+            <label class="source-card" data-source="de2">
+              <input type="radio" name="source" value="de2" />
+              <div class="source-info">
+                <strong>Đề thi thử số 2 năm 2026 (Mới update)</strong>
+                <span>Môn Tư tưởng Hồ Chí Minh — 80 câu</span>
+              </div>
+              <span class="badge">80 câu</span>
+            </label>
+
+            <label class="source-card" data-source="all">
+              <input type="radio" name="source" value="all" />
+              <div class="source-info">
+                <strong>Tổng hợp cả 2 đề</strong>
+                <span>Trọn bộ ngân hàng câu hỏi Đề 1 + Đề 2</span>
+              </div>
+              <span class="badge badge-gold">160 câu</span>
+            </label>
+
+            <label class="source-card" data-source="wrong" id="card-source-wrong">
+              <input type="radio" name="source" value="wrong" />
+              <div class="source-info">
+                <strong>Ôn câu làm sai</strong>
+                <span>Tự động gom các câu bạn trả lời chưa đúng</span>
+              </div>
+              <span class="badge badge-danger" id="badge-wrong-count">0 câu</span>
+            </label>
+
+            <label class="source-card" data-source="starred" id="card-source-starred">
+              <input type="radio" name="source" value="starred" />
+              <div class="source-info">
+                <strong>Câu đã đánh dấu ★</strong>
+                <span>Các câu bạn đã lưu để xem lại kỹ hơn</span>
+              </div>
+              <span class="badge badge-star" id="badge-starred-count">0 câu</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 2: Mode & Options -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Chọn chế độ &amp; tùy chỉnh</h2>
+              <p>Tùy biến cách học phù hợp với mục tiêu</p>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="mode-tabs">
+            <button type="button" class="mode-tab active" data-mode="practice">
+              <span class="mode-icon">🎯</span>
+              <strong>Ôn tập</strong>
+              <small>Chấm ngay từng câu</small>
+            </button>
+            <button type="button" class="mode-tab" data-mode="exam">
+              <span class="mode-icon">⏱️</span>
+              <strong>Thi thử</strong>
+              <small>Bấm giờ &amp; chấm điểm</small>
+            </button>
+            <button type="button" class="mode-tab" data-mode="study">
+              <span class="mode-icon">📖</span>
+              <strong>Ôn nhanh</strong>
+              <small>Xem bảng &amp; tìm kiếm</small>
+            </button>
+          </div>
+
+          <div class="options-block" id="exam-config-block" style="display: none;">
+            <div class="field-row">
+              <label for="exam-count">Số câu thi thử</label>
+              <select id="exam-count" class="select-input">
+                <option value="20">20 câu</option>
+                <option value="40">40 câu</option>
+                <option value="80" selected>80 câu</option>
+                <option value="all">Tất cả câu trong nguồn</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="exam-time">Thời gian làm bài</label>
+              <select id="exam-time" class="select-input">
+                <option value="0">Không giới hạn</option>
+                <option value="30">30 phút</option>
+                <option value="45">45 phút</option>
+                <option value="60" selected>60 phút</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="options-block" id="shuffle-options-block">
+            <label class="toggle-row">
+              <span>
+                <strong>Trộn thứ tự câu hỏi</strong>
+                <small>Thay đổi ngẫu nhiên vị trí các câu</small>
+              </span>
+              <input type="checkbox" id="opt-shuffle-questions" />
+            </label>
+            <label class="toggle-row">
+              <span>
+                <strong>Trộn thứ tự đáp án A/B/C/D</strong>
+                <small>Tránh học vẹt theo vị trí chữ cái</small>
+              </span>
+              <input type="checkbox" id="opt-shuffle-options" />
+            </label>
+          </div>
+
+          <div class="start-action">
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-start">
+              Bắt đầu ngay →
+            </button>
+            <p class="form-error hidden" id="start-error"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW (PRACTICE & EXAM) -->
+    <section id="view-quiz" class="view hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-meta">
+          <span class="pill-tag" id="quiz-mode-tag">Ôn tập</span>
+          <strong id="quiz-source-title">Đề thi thử số 1</strong>
+        </div>
+        <div class="quiz-status">
+          <div class="timer-pill hidden" id="quiz-timer">
+            <span>⏱</span>
+            <strong id="timer-display">60:00</strong>
+          </div>
+          <div class="score-pill" id="quiz-progress-text">Câu 1 / 80</div>
+          <button type="button" class="btn btn-outline btn-sm mobile-palette-btn" id="btn-toggle-palette">
+            Danh sách câu
+          </button>
+          <button type="button" class="btn btn-danger btn-sm hidden" id="btn-submit-exam">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quiz-progress-bar" style="width: 0%"></div>
+      </div>
+
+      <div class="quiz-workspace">
+        <!-- Main Question Area -->
+        <div class="question-stage">
+          <article class="question-card" id="question-card">
+            <div class="question-card-head">
+              <div class="q-badges">
+                <span class="q-number" id="q-number">Câu 1</span>
+                <span class="q-origin" id="q-origin">Đề 1 - Câu 1</span>
+              </div>
+              <div class="q-actions">
+                <button type="button" class="btn-chip hidden" id="btn-flag-question" title="Gắn cờ xem lại">
+                  ⚑ Gắn cờ
+                </button>
+                <button type="button" class="btn-chip" id="btn-star-question" title="Đánh dấu sao (Phím S)">
+                  ☆ Đánh dấu
+                </button>
+              </div>
+            </div>
+
+            <h3 class="question-text" id="question-text">Đang tải câu hỏi...</h3>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div class="feedback-banner hidden" id="feedback-banner"></div>
+          </article>
+
+          <div class="question-nav">
+            <button type="button" class="btn btn-outline" id="btn-prev">← Câu trước</button>
+            <div class="shortcut-hint" id="shortcut-hint">
+              Phím tắt: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>-<kbd>4</kbd> chọn, <kbd>←</kbd><kbd>→</kbd> chuyển câu, <kbd>S</kbd> đánh dấu
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-next">Câu tiếp →</button>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <aside class="palette-sidebar" id="palette-sidebar">
+          <div class="palette-header">
+            <h3>Bảng câu hỏi</h3>
+            <button type="button" class="btn-close-palette" id="btn-close-palette" aria-label="Đóng bảng câu hỏi">✕</button>
+          </div>
+          <div class="palette-legend" id="palette-legend"></div>
+          <div class="palette-grid" id="palette-grid"></div>
+          <div class="palette-summary" id="palette-summary"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EXAM RESULT VIEW -->
+    <section id="view-result" class="view hidden">
+      <div class="result-hero">
+        <div class="result-score-circle">
+          <span class="result-grade" id="result-grade">0.0</span>
+          <small>Thang điểm 10</small>
+        </div>
+        <div class="result-details">
+          <span class="hero-pill" id="result-badge">Hoàn thành bài thi</span>
+          <h2 id="result-title">Kết quả bài thi thử</h2>
+          <p id="result-subtitle"></p>
+          <div class="result-metrics">
+            <div class="metric">
+              <strong id="res-correct">0</strong>
+              <span>Câu đúng</span>
+            </div>
+            <div class="metric metric-wrong">
+              <strong id="res-wrong">0</strong>
+              <span>Câu sai</span>
+            </div>
+            <div class="metric metric-skip">
+              <strong id="res-unanswered">0</strong>
+              <span>Chưa làm</span>
+            </div>
+            <div class="metric">
+              <strong id="res-time">00:00</strong>
+              <span>Thời gian</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-retry-exam">Làm lại đề mới</button>
+            <button type="button" class="btn btn-outline" id="btn-review-wrong-only">Ôn lại các câu sai</button>
+            <button type="button" class="btn btn-ghost" id="btn-result-home">Về trang chủ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-toolbar">
+        <h3>Chi tiết bài làm</h3>
+        <div class="filter-pills" id="result-filters">
+          <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+          <button type="button" class="filter-pill" data-filter="wrong">Câu sai / Chưa làm</button>
+          <button type="button" class="filter-pill" data-filter="correct">Câu đúng</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="result-review-list"></div>
+    </section>
+
+    <!-- STUDY SHEET VIEW -->
+    <section id="view-study" class="view hidden">
+      <div class="study-toolbar">
+        <div class="study-title-row">
+          <div>
+            <h2 id="study-title">Tài liệu ôn nhanh</h2>
+            <p id="study-count">0 câu hỏi</p>
+          </div>
+          <div class="study-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-answers">
+              Ẩn đáp án
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-study-star-filter">
+              ★ Chỉ câu đã đánh dấu
+            </button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="study-search" placeholder="Tìm kiếm câu hỏi hoặc đáp án (hỗ trợ không dấu, vd: Di chuc, Duong cach menh)..." />
+          <button type="button" class="btn-clear-search hidden" id="btn-clear-search" aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+      </div>
+
+      <div class="study-list" id="study-list"></div>
+    </section>
+  </main>
+
+  <div class="backdrop hidden" id="palette-backdrop"></div>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Web ôn tập trắc nghiệm Tư tưởng Hồ Chí Minh • Dữ liệu tổng hợp từ Đề thi thử số 1 &amp; số 2 (2026)</p>
+    </div>
+  </footer>
+
+  <script src="data/de1.js"></script>
+  <script src="data/de2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
