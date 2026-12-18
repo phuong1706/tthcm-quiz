@@ -1,12 +1,13 @@
-# Web Ôn Trắc Nghiệm Tư Tưởng Hồ Chí Minh (160 Câu)
+# Web Ôn Trắc Nghiệm Tư Tưởng Hồ Chí Minh (240 Câu)
 
-Ứng dụng web tĩnh hỗ trợ ôn tập, thi thử và tra cứu nhanh **160 câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh** (tổng hợp từ Đề thi thử số 1 và Đề thi thử số 2 năm 2026).
+Ứng dụng web tĩnh hỗ trợ ôn tập, thi thử và tra cứu nhanh **240 câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh** (tổng hợp từ Đề thi thử số 1, số 2 và số 3 năm 2026).
 
 ## Tính năng chính
-- **Ngân hàng 160 câu hỏi chuẩn**:
+- **Ngân hàng 240 câu hỏi chuẩn**:
   - Đề thi thử số 1 năm 2026 (80 câu)
   - Đề thi thử số 2 năm 2026 — Mới update (80 câu)
-  - Tổng hợp cả 2 đề (160 câu)
+  - Đề thi thử số 3 năm 2026 — Mới update (80 câu)
+  - Tổng hợp cả 3 đề (240 câu)
   - Tự động lưu danh sách **Câu làm sai** và **Câu đánh dấu ★** trên `localStorage`
 - **3 chế độ học**:
   - **Ôn tập (Practice)**: Chấm điểm ngay khi chọn đáp án, hỗ trợ phím tắt (`A/B/C/D` hoặc `1-4`, `←`/`→`, `S`).

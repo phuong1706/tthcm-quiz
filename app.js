@@ -7,10 +7,12 @@
 
   const DE1 = window.TTHCM_DE1 || { id: 'de1', title: 'Thi thử số 1 năm 2026', questions: [] };
   const DE2 = window.TTHCM_DE2 || { id: 'de2', title: 'Thi thử số 2 năm 2026', questions: [] };
+  const DE3 = window.TTHCM_DE3 || { id: 'de3', title: 'Thi thử số 3 năm 2026', questions: [] };
 
   const ALL_QUESTIONS = [
     ...DE1.questions.map((q) => ({ ...q, uid: `de1_${q.id}`, sourceLabel: `Đề 1 - Câu ${q.id}` })),
-    ...DE2.questions.map((q) => ({ ...q, uid: `de2_${q.id}`, sourceLabel: `Đề 2 - Câu ${q.id}` }))
+    ...DE2.questions.map((q) => ({ ...q, uid: `de2_${q.id}`, sourceLabel: `Đề 2 - Câu ${q.id}` })),
+    ...DE3.questions.map((q) => ({ ...q, uid: `de3_${q.id}`, sourceLabel: `Đề 3 - Câu ${q.id}` }))
   ];
 
   const QUESTION_MAP = new Map(ALL_QUESTIONS.map((q) => [q.uid, q]));
@@ -117,6 +119,7 @@
   function getSourceQuestions(source) {
     if (source === 'de1') return ALL_QUESTIONS.filter((q) => q.uid.startsWith('de1_'));
     if (source === 'de2') return ALL_QUESTIONS.filter((q) => q.uid.startsWith('de2_'));
+    if (source === 'de3') return ALL_QUESTIONS.filter((q) => q.uid.startsWith('de3_'));
     if (source === 'all') return [...ALL_QUESTIONS];
     if (source === 'wrong') return ALL_QUESTIONS.filter((q) => progress.wrong[q.uid]);
     if (source === 'starred') return ALL_QUESTIONS.filter((q) => progress.starred[q.uid]);
@@ -127,7 +130,8 @@
     switch (source) {
       case 'de1': return 'Đề thi thử số 1 năm 2026';
       case 'de2': return 'Đề thi thử số 2 năm 2026 (Mới update)';
-      case 'all': return 'Tổng hợp Đề 1 & Đề 2 (160 câu)';
+      case 'de3': return 'Đề thi thử số 3 năm 2026 (Mới update)';
+      case 'all': return 'Tổng hợp Đề 1, 2 & 3 (240 câu)';
       case 'wrong': return 'Ôn lại câu làm sai';
       case 'starred': return 'Câu hỏi đã đánh dấu ★';
       default: return 'Ngân hàng câu hỏi';
